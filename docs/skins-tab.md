@@ -1,0 +1,39 @@
+[Back to the README](../README.md)
+
+# Skins tab
+
+<p align="center"><img src="../media/skins-tab-v1.webp" alt="The Skins tab" width="800"></p>
+
+*The Skins tab, after View, with every pick on it.*
+
+Word, Excel and PowerPoint get a **Skins** tab after **View**. Every pick is on it, and a pick
+shows at once in every open Word, Excel and PowerPoint window.
+
+| Group | What is in it |
+|-|-|
+| Skin | The **Everyday**, **Vintage** and **Fun** galleries, **None**, **Surprise me** and [Just this app](just-this-app.md) |
+| Look | [Gradient](gradient.md), [Accent](accent.md) and [Auto light/dark](auto-light-dark.md) |
+| Meetings | [Pause skin](pause.md) |
+| Analytic Endeavors | **Our website** and **More free tools** |
+
+Each gallery shows a preview of every skin in it; see [Skins](skins.md) for all 16. **None** puts
+Office's own colors back, until you pick a skin again. **Surprise me** picks a random skin other
+than the one showing. **Our website** and **More free tools** open analyticendeavors.com in your
+browser. Nothing is sent before you click.
+
+The Windhawk settings are the starting point: a change there is copied to the tab. A pick on the
+tab wins until that setting changes again. See [Reference](reference.md#settings).
+
+## How the tab gets there
+
+The tab is a small COM add-in served by the mod itself. It is registered for your Windows account
+only, with no administrator rights, while an Office app runs, and removed when the app closes or
+the mod is turned off. After turning the mod on or off, or updating it, restart the app to get or
+drop the tab.
+
+## Limits
+
+- Turned off in one app's COM Add-ins list, the tab stays off in that app until you turn it on
+  there again. The other apps keep theirs.
+- On PCs where an IT policy blocks add-ins, the tab does not appear. The **Skin** setting in
+  Windhawk still sets the skin, after a restart of the app.

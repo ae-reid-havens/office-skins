@@ -1,0 +1,95 @@
+[Back to the README](../README.md)
+
+# Reference
+
+- [Settings](#settings)
+- [Where your picks are kept](#where-your-picks-are-kept)
+- [What it reads and keeps](#what-it-reads-and-keeps)
+- [Privacy](#privacy)
+- [When something looks wrong](#when-something-looks-wrong)
+
+## Settings
+
+In Windhawk, open the mod's **Settings** tab. The settings are the starting point: a change there
+is copied to the Skins tab, and open apps with the tab switch at once. An app without the tab
+shows the change fully after a restart. A pick on the Skins tab wins until that setting changes
+again.
+
+| Setting | What it does |
+|-|-|
+| Skin | The skin to start with (Analytic Endeavors by default). Open apps with the Skins tab switch at once; otherwise restart the app |
+| Gradient background | Fades the area around the document from the skin color into its accent (off by default) |
+
+## Where your picks are kept
+
+Everything picked on the Skins tab is kept in `HKCU\Software\office-skins`, shared by Word, Excel
+and PowerPoint. Every app with the tab watches the key, so all open apps switch together. Your
+picks come back when the mod is turned on again. Delete the key to clear them.
+
+| Value | What it holds |
+|-|-|
+| `Skin` | The shared skin's id, or `none` |
+| `<App>Skin` | One app's own skin while its **Just this app** box is ticked |
+| `<App>Own` | 1 while that app's **Just this app** box is ticked |
+| `Gradient` | 1 while **Gradient** is on, else 0 |
+| `Paused` | 1 while **Pause skin** is on, else 0 |
+| `AutoLightDark` | 1 while **Auto light/dark** is on, else 0 |
+| `LightSkin`, `DarkSkin` | The skins **Auto light/dark** switches between |
+| `Accent` | The accent as 0xRRGGBB; missing for the skin's own |
+| `<App>TabOff` | 1 while that app's tab is turned off in its COM Add-ins list |
+
+`<App>` is `Word`, `Excel` or `PowerPoint`. The skin ids are `ae`, `blue`, `classic`, `orchid`,
+`frost`, `paper`, `ink`, `vintageblue`, `vintagesilver`, `vintageblack`, `phosphor`, `neon`,
+`starship`, `hazard`, `orc` and `terran`. Unknown ids and values out of range read as the
+defaults.
+
+## What it reads and keeps
+
+- **Office's own code:** the mod reads Office's user interface library through Microsoft's public
+  symbols, which Windhawk downloads once per Office build. That can take a short while the first
+  time after an Office update. The mod recolors what that library draws in memory; it changes no
+  Office file.
+- **Windows:** whether Windows' app mode is light or dark, for
+  [Auto light/dark](auto-light-dark.md).
+- **Your picks:** the `HKCU\Software\office-skins` key, above.
+- **The Skins tab's add-in:** registered for your Windows account only, under
+  `HKCU\Software\Classes\CLSID\{02638278-BC51-4F83-BE76-A6F4766C0546}`,
+  `HKCU\Software\Classes\OfficeSkins.Ribbon` and
+  `HKCU\Software\Microsoft\Office\<App>\Addins\OfficeSkins.Ribbon`. These are written when an app
+  starts and removed when the app closes or the mod is turned off; an entry stays while another
+  copy of that app still runs.
+- **Files:** the mod writes none.
+
+## Privacy
+
+Everything runs locally, inside Word, Excel and PowerPoint. The mod loads only into `winword.exe`,
+`excel.exe` and `powerpnt.exe`. It makes no network requests, has no telemetry and sends nothing
+anywhere.
+
+**Our website** and **More free tools** on the Skins tab open analyticendeavors.com in your
+browser, only when you click them. Each link carries tags that tell the site this mod (and, for
+More free tools, the app) sent the visit.
+
+The mod file is readable and not obfuscated, so you can see what it does before you install it.
+
+## When something looks wrong
+
+- **The Skins tab is missing.** Restart the app after turning the mod on or updating it. If it is
+  still missing, look in the app's COM Add-ins list: a tab turned off there stays off in that app
+  until you turn it on there again. On PCs where an IT policy blocks add-ins, the tab does not
+  appear; the **Skin** setting in Windhawk still sets the skin, after a restart of the app.
+- **Colors look stale right after an Office update.** Windhawk is downloading Microsoft's public
+  symbols for the new Office build. Wait a moment, then restart the app.
+- **Nothing changes with Windows high contrast on.** The mod leaves Office alone in high contrast.
+- **The skin looks off.** Skins are made for Office's **Black** theme (File > Account > Office
+  Theme). The other themes work but look less like the skin. In the Black theme, Word's
+  **Switch Modes** button turns the page white or dark.
+- **The title bar is not see-through.** The mod turns off the Mica effect so the skin color shows
+  solid. **None** and **Pause skin** show Office's own colors, drawn solid.
+- **Red stays red.** Error and warning colors are left alone.
+- **Something else looks wrong after an Office update.** Pick **None** on the Skins tab, which puts
+  Office's own colors back, or turn the mod off in Windhawk.
+
+To take the mod out, turn it off or remove it in Windhawk. That puts Office's own colors back and
+removes the add-in registration; restart open apps to drop the tab. Your picks stay in
+`HKCU\Software\office-skins` for next time. Delete that key to clear them.

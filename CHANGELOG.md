@@ -1,0 +1,19 @@
+# Changelog
+
+## 1.0.0
+
+The first public release: 16 skins for Word, Excel and PowerPoint, picked on a Skins tab.
+
+### Added
+
+- **16 skins for the window of Word, Excel and PowerPoint,** in three groups. Everyday: Analytic Endeavors, Blue Hills, Classic Gray, Midnight Orchid, Arctic Frost, Graph Paper and High Contrast Ink. Vintage: Vintage Blue, Vintage Silver and Vintage Black. Fun: Phosphor Terminal, Neon Grid, Starship Console, Hazard Suit, Orc Hall and Terran Console. A skin recolors the title bar, ribbon tabs, ribbon, panes, the area around the document, status bar, search box and scroll bars. Documents, workbooks and slides keep their own colors.
+- **A Skins tab after View** in Word, Excel and PowerPoint, with the three skin galleries, **None** and **Surprise me**. A pick shows at once in every open app.
+- **Just this app:** one app gets its own skin while the others keep the shared one.
+- **Gradient:** the area around the page or slide fades from the skin color into its accent. Picking a Vintage skin turns it on.
+- **Accent:** one of 16 colors in place of the skin's accent, or the skin's own.
+- **Auto light/dark:** follows Windows' light or dark mode, with one skin for each.
+- **Pause skin:** Office's own look in every open app for a screen share, and the skin back with one click.
+- **An Analytic Endeavors group** with **Our website** and **More free tools**, which open analyticendeavors.com in your browser only when clicked.
+- Two Windhawk settings, **Skin** and **Gradient background**, as the starting point.
+- Picks are kept in `HKCU\Software\office-skins`, so they come back when the mod is turned on again.
+- Runs locally and makes no network requests. With Windows high contrast on, the mod leaves Office alone.
