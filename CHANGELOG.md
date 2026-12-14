@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.3
+
+### Fixed
+
+- **Office no longer keeps notes about the Skins tab's add-in after the mod is removed.** Its load count under `AddinsData` is answered as empty, and its load time under `AddInLoadTimes` is not written. What earlier versions left there is removed once.
+- **Once the mod turns off, Office can no longer load it on its own** through the add-in's class.
+- **Writes and deletes through the add-in's answered registry keys are dropped,** so they cannot reach other keys under `HKCU\Software`.
+
+### Changed
+
+- **The clean-up of what 1.0.0 to 1.0.2 left runs once for each Windows account,** not at every start.
+
 ## 1.0.2
 
 ### Changed

@@ -66,8 +66,13 @@ Values out of range read as the defaults.
 - **The Skins tab's add-in:** nothing is registered. While the mod runs, it answers Office's own
   registry and COM lookups for `OfficeSkins.Ribbon` (class
   `{02638278-BC51-4F83-BE76-A6F4766C0546}`), so Office lists and loads it like any other add-in;
-  anything Office writes about the add-in's own entry is dropped. Office keeps a load-time record
-  for it under `HKCU\Software\Microsoft\Office\<App>\AddinsData`, as for every add-in it loads.
+  anything Office writes about the add-in's own entry is dropped. The notes Office keeps about
+  every add-in it loads are handled the same way: its load count under
+  `HKCU\Software\Microsoft\Office\<App>\AddinsData\OfficeSkins.Ribbon` is answered as empty,
+  and the writes to it and to the add-in's value under
+  `HKCU\Software\Microsoft\Office\16.0\<App>\AddInLoadTimes` are dropped. What 1.0.0 to 1.0.2
+  left there is removed once, on the first start of 1.0.3. Removing the mod leaves nothing of the
+  add-in in the registry.
 - **Files:** only the two above, in the mod's storage folder.
 
 ## Privacy

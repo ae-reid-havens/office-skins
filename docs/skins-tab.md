@@ -28,8 +28,11 @@ tab wins until that setting changes again. See [Reference](reference.md#settings
 
 The tab is a small COM add-in served by the mod itself. Nothing is registered in Windows: while
 the mod runs, it answers Office's own lookups for the add-in, so Office lists and loads it like any
-other. Turning the mod off or updating it takes the tab away at once in open apps; after turning it
-on or updating it, restart the app to get the tab.
+other, and the notes Office keeps about every add-in it loads are answered or dropped the same
+way. Turning the mod off or updating it takes the tab away at once in open apps; after turning it
+on or updating it, restart the app to get the tab. If an app has not let go of the tab within 5
+seconds, it keeps the old copy of the mod until it closes: the skin is gone from it, and the mod
+comes back in that app after a restart.
 
 ## Limits
 
