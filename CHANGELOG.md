@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.2
+
+### Changed
+
+- **Nothing of the Skins tab's add-in is registered in Windows any more.** While the mod runs, it answers Office's own lookups for the add-in, so nothing is left behind when Office or the mod stops.
+- **Your picks moved into the mod's storage in Windhawk,** one file for each Windows account, so removing the mod removes them too. The picks from 1.0.0 and 1.0.1 move over on the first start, and `HKCU\Software\office-skins` is deleted.
+- **Turning the mod off or updating it takes the Skins tab away at once** and brings Office's own colors back in open apps. After turning it on or updating it, restart the app to get the tab.
+- **64-bit Office on Intel and AMD PCs only;** Windows on ARM is not supported.
+
+### Fixed
+
+- **What the mod finds in Office's library is kept between starts again,** in a file in its storage, until the next Office update. Kept as one of Windhawk's stored values, it could fail to save from the Office apps, and the search then ran on every start.
+
 ## 1.0.1
 
 ### Fixed

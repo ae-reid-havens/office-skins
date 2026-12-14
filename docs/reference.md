@@ -24,10 +24,14 @@ again.
 
 ## Where your picks are kept
 
-Everything picked on the Skins tab is kept in `HKCU\Software\office-skins`, shared by Word, Excel
-and PowerPoint. Every app with the tab watches the key, so all open apps switch together. Your
-picks come back when the mod is turned on again. Delete the key to clear them: open apps go back to
-the defaults, and the next app to start copies the Windhawk settings in again.
+Everything picked on the Skins tab is kept in a file in the mod's storage in Windhawk,
+`choices-<your Windows account SID>.ini` in `C:\ProgramData\Windhawk\Engine\ModsWritable\mod-storage\office-skins` (`local@office-skins` for a copy
+made with **Create a New Mod**), shared by Word, Excel and PowerPoint. After a pick, the app tells
+the other open apps, so all of them switch together. Your picks come back when the mod is turned on
+again, and Windhawk deletes the folder when the mod is removed. Delete your file to clear them: apps
+started after that use the defaults and copy the Windhawk settings in again. Versions 1.0.0 and
+1.0.1 kept the picks in `HKCU\Software\office-skins`; 1.0.2 moves them into the file once and
+deletes that key.
 
 | Value | What it holds |
 |-|-|
@@ -38,7 +42,7 @@ the defaults, and the next app to start copies the Windhawk settings in again.
 | `Paused` | 1 while **Pause skin** is on, else 0 |
 | `AutoLightDark` | 1 while **Auto light/dark** is on, else 0 |
 | `LightSkin`, `DarkSkin` | The skins **Auto light/dark** switches between |
-| `Accent` | The accent as 0xRRGGBB; missing for the skin's own |
+| `Accent` | The accent, 0xRRGGBB written as a decimal number; missing for the skin's own |
 | `<App>TabOff` | 1 while that app's tab is turned off in its COM Add-ins list |
 | `SettingSkin`, `SettingGradient` | The Windhawk **Skin** and **Gradient background** settings as last copied in, so a setting is copied again only when it changes |
 
@@ -56,14 +60,15 @@ Values out of range read as the defaults.
   Office file.
 - **Windows:** whether Windows' app mode is light or dark, for
   [Auto light/dark](auto-light-dark.md).
-- **Your picks:** the `HKCU\Software\office-skins` key, above.
-- **The Skins tab's add-in:** registered for your Windows account only, under
-  `HKCU\Software\Classes\CLSID\{02638278-BC51-4F83-BE76-A6F4766C0546}`,
-  `HKCU\Software\Classes\OfficeSkins.Ribbon` and
-  `HKCU\Software\Microsoft\Office\<App>\Addins\OfficeSkins.Ribbon`. These are written when an app
-  starts and removed when the app closes or the mod is turned off; an entry stays while another
-  copy of that app still runs.
-- **Files:** the mod writes none.
+- **Your picks:** the `choices-<SID>.ini` file, above.
+- **What the mod found in Office's library:** `targets.ini` in the same folder, so later starts
+  skip the search until the next Office update.
+- **The Skins tab's add-in:** nothing is registered. While the mod runs, it answers Office's own
+  registry and COM lookups for `OfficeSkins.Ribbon` (class
+  `{02638278-BC51-4F83-BE76-A6F4766C0546}`), so Office lists and loads it like any other add-in;
+  anything Office writes about the add-in's own entry is dropped. Office keeps a load-time record
+  for it under `HKCU\Software\Microsoft\Office\<App>\AddinsData`, as for every add-in it loads.
+- **Files:** only the two above, in the mod's storage folder.
 
 ## Privacy
 
@@ -96,5 +101,5 @@ The mod file is readable and not obfuscated, so you can see what it does before 
   Office's own colors back, or turn the mod off in Windhawk.
 
 To take the mod out, turn it off or remove it in Windhawk. That puts Office's own colors back and
-removes the add-in registration; restart open apps to drop the tab. Your picks stay in
-`HKCU\Software\office-skins` for next time. Delete that key to clear them.
+takes the Skins tab away in open apps at once. Turning it off keeps your picks for next time;
+removing it deletes them with the rest of its storage.

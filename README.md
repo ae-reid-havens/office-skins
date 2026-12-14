@@ -24,13 +24,13 @@ A skin recolors the window around your work: the title bar, ribbon tabs, ribbon,
 
 ## Install
 
-You need Windows, 64-bit Microsoft 365 Word, Excel or PowerPoint, and [Windhawk](https://windhawk.net).
+You need Windows on an Intel or AMD PC (not Windows on ARM), 64-bit Microsoft 365 Word, Excel or PowerPoint, and [Windhawk](https://windhawk.net).
 
 1. Download `office-skins.wh.cpp` from the [latest release](https://github.com/ae-reid-havens/office-skins/releases/latest).
 2. In Windhawk, choose **Create a New Mod**, replace everything in the editor with the file's contents, click **Compile Mod**, then **Exit Editing Mode**.
 3. Start Word, Excel or PowerPoint and open the **Skins** tab, after **View**. An app that was already open needs a restart to get the tab.
 
-The first start takes longer while Windhawk downloads Microsoft's public symbols for Office's user interface library. Skins are made for Office's **Black** theme (File > Account > Office Theme); the other themes work but look less like the skin.
+The first start, and the first after each Office update, takes longer while Windhawk downloads Microsoft's public symbols for Office's user interface library. Skins are made for Office's **Black** theme (File > Account > Office Theme); the other themes work but look less like the skin.
 
 The mod is on its way into Windhawk's catalog; once it is listed, you can install it from Windhawk's **Explore** tab instead. Remove the copy you made with **Create a New Mod** first, so only one copy runs.
 

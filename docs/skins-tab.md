@@ -26,10 +26,10 @@ tab wins until that setting changes again. See [Reference](reference.md#settings
 
 ## How the tab gets there
 
-The tab is a small COM add-in served by the mod itself. It is registered for your Windows account
-only, with no administrator rights, while an Office app runs, and removed when the app closes or
-the mod is turned off. After turning the mod on or off, or updating it, restart the app to get or
-drop the tab.
+The tab is a small COM add-in served by the mod itself. Nothing is registered in Windows: while
+the mod runs, it answers Office's own lookups for the add-in, so Office lists and loads it like any
+other. Turning the mod off or updating it takes the tab away at once in open apps; after turning it
+on or updating it, restart the app to get the tab.
 
 ## Limits
 
