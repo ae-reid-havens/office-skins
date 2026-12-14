@@ -11,20 +11,22 @@
 ## Settings
 
 In Windhawk, open the mod's **Settings** tab. The settings are the starting point: a change there
-is copied to the Skins tab, and open apps with the tab switch at once. An app without the tab
-shows the change fully after a restart. A pick on the Skins tab wins until that setting changes
+is copied to the Skins tab, and open apps with the tab switch at once, except an app with **Just
+this app** ticked, which keeps its own skin. An app without the tab shows the change fully after a
+restart. A pick on the Skins tab wins until that setting changes
 again.
 
 | Setting | What it does |
 |-|-|
-| Skin | The skin to start with (Analytic Endeavors by default). Open apps with the Skins tab switch at once; otherwise restart the app |
+| Skin | The skin to start with (Analytic Endeavors by default). Open apps with the Skins tab switch at once, except one with **Just this app** ticked; otherwise restart the app |
 | Gradient background | Fades the area around the document from the skin color into its accent (off by default) |
 
 ## Where your picks are kept
 
 Everything picked on the Skins tab is kept in `HKCU\Software\office-skins`, shared by Word, Excel
 and PowerPoint. Every app with the tab watches the key, so all open apps switch together. Your
-picks come back when the mod is turned on again. Delete the key to clear them.
+picks come back when the mod is turned on again. Delete the key to clear them: open apps go back to
+the defaults, and the next app to start copies the Windhawk settings in again.
 
 | Value | What it holds |
 |-|-|
@@ -37,11 +39,13 @@ picks come back when the mod is turned on again. Delete the key to clear them.
 | `LightSkin`, `DarkSkin` | The skins **Auto light/dark** switches between |
 | `Accent` | The accent as 0xRRGGBB; missing for the skin's own |
 | `<App>TabOff` | 1 while that app's tab is turned off in its COM Add-ins list |
+| `SettingSkin`, `SettingGradient` | The Windhawk **Skin** and **Gradient background** settings as last copied in, so a setting is copied again only when it changes |
 
 `<App>` is `Word`, `Excel` or `PowerPoint`. The skin ids are `ae`, `blue`, `classic`, `orchid`,
 `frost`, `paper`, `ink`, `vintageblue`, `vintagesilver`, `vintageblack`, `phosphor`, `neon`,
-`starship`, `hazard`, `orc` and `terran`. Unknown ids and values out of range read as the
-defaults.
+`starship`, `hazard`, `orc` and `terran`. An unknown or missing id reads as a default: `Skin` and
+`DarkSkin` as Analytic Endeavors, `LightSkin` as Blue Hills, and `<App>Skin` as the shared skin.
+Values out of range read as the defaults.
 
 ## What it reads and keeps
 

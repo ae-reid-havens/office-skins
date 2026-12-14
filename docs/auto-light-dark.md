@@ -11,7 +11,7 @@ switches, Word, Excel and PowerPoint switch skins with it.
 
 ## How to use it
 
-1. Tick **Auto light/dark** in the **Look** group of the Skins tab. The skin showing becomes the
+1. Tick **Auto light/dark** in the **Look** group of the Skins tab. The shared skin becomes the
    skin for the mode Windows is in now, so nothing changes at the click.
 2. Pick a skin while Windows is light, and one while it is dark. Each pick is kept for the mode
    Windows is in when you make it.
@@ -20,8 +20,7 @@ Clear the box to stop following Windows. The skin of the current mode stays as t
 
 ## Limits
 
-- It needs both skins chosen. Until you pick one for a mode, light uses Blue Hills and dark uses
-  Analytic Endeavors.
+- Until you pick a skin for a mode, light uses Blue Hills and dark uses Analytic Endeavors.
 - It follows Windows' app mode (Settings > Personalization > Colors), not Office's theme.
 - While [Just this app](just-this-app.md) is ticked in an app, that app keeps its own skin and
   does not follow the mode.

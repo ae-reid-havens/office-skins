@@ -32,7 +32,7 @@ You need Windows, 64-bit Microsoft 365 Word, Excel or PowerPoint, and [Windhawk]
 
 The first start takes longer while Windhawk downloads Microsoft's public symbols for Office's user interface library. Skins are made for Office's **Black** theme (File > Account > Office Theme); the other themes work but look less like the skin.
 
-The mod is on its way into Windhawk's catalog; once it is listed, you can install it from Windhawk's **Explore** tab instead.
+The mod is on its way into Windhawk's catalog; once it is listed, you can install it from Windhawk's **Explore** tab instead. Remove the copy you made with **Create a New Mod** first, so only one copy runs.
 
 ## Skins
 

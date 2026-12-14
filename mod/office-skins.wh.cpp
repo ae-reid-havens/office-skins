@@ -1651,12 +1651,31 @@ static std::wstring SelfPath() {
 static std::wstring ClassKey() { return std::wstring(L"Software\\Classes\\CLSID\\") + kAddinClsidText; }
 static std::wstring AddinKey(const wchar_t* app) { return std::wstring(L"Software\\Microsoft\\Office\\") + app + L"\\Addins\\" + kAddinProgId; }
 
+// One app can start while another closes. The lock keeps one from writing its entry while the other takes
+// the class away, which would leave the entry pointing at nothing. Waits at most 2 s.
+struct RegistrationLock {
+    HANDLE m = CreateMutexW(nullptr, FALSE, L"Local\\office-skins-addin-registration");
+    bool held = false;
+    RegistrationLock() {
+        if (!m) return;
+        DWORD r = WaitForSingleObject(m, 2000);
+        held = r == WAIT_OBJECT_0 || r == WAIT_ABANDONED;
+    }
+    ~RegistrationLock() {
+        if (held) ReleaseMutex(m);
+        if (m) CloseHandle(m);
+    }
+    RegistrationLock(const RegistrationLock&) = delete;
+    RegistrationLock& operator=(const RegistrationLock&) = delete;
+};
+
 // Written at every start, before Office reads its add-in list, so the entry also heals itself after
 // Office marks the add-in unloaded once. One turned off in an app's COM Add-ins list stays off there
 // (<App>TabOff).
 static void RegisterAddin() {
     std::wstring dll = SelfPath();
     if (!AppKeyName() || dll.empty()) return;
+    RegistrationLock lock;  // written even without it: a missing tab is worse
     std::wstring cls = ClassKey(), addin = AddinKey(AppKeyName());
     bool ok = SetRegString(cls, nullptr, L"Skins for Office ribbon") && SetRegString(cls + L"\\InprocServer32", nullptr, dll) &&
               SetRegString(cls + L"\\InprocServer32", L"ThreadingModel", L"Apartment") && SetRegString(cls + L"\\ProgID", nullptr, kAddinProgId) &&
@@ -1671,7 +1690,9 @@ static void RegisterAddin() {
 // update the new copy may have registered itself already.
 static void UnregisterAddin() {
     std::wstring dll = SelfPath();
-    if (dll.empty() || _wcsicmp(RegStr(ClassKey() + L"\\InprocServer32", nullptr).c_str(), dll.c_str()) != 0) return;
+    if (dll.empty()) return;
+    RegistrationLock lock;
+    if (_wcsicmp(RegStr(ClassKey() + L"\\InprocServer32", nullptr).c_str(), dll.c_str()) != 0) return;
     for (const wchar_t* app : kOfficeApps) RegDeleteTreeW(HKEY_CURRENT_USER, AddinKey(app).c_str());
     RegDeleteTreeW(HKEY_CURRENT_USER, (std::wstring(L"Software\\Classes\\") + kAddinProgId).c_str());
     RegDeleteTreeW(HKEY_CURRENT_USER, ClassKey().c_str());
@@ -1698,11 +1719,13 @@ static bool OtherCopyOfAppRuns() {
 
 // At a normal exit this app's entry goes, and the class with the last app's entry: Office reads them only
 // at start, and a running copy of the mod writes them again before that. So nothing is left pointing at a
-// copy that is removed while Office is closed. The entry stays while another copy of the app runs.
+// copy that is removed while Office is closed. The entry stays while another copy of the app runs, and
+// when the lock cannot be had.
 static void ForgetAddinForApp(const wchar_t* app) {
     std::wstring dll = SelfPath();
-    if (!app || dll.empty() || _wcsicmp(RegStr(ClassKey() + L"\\InprocServer32", nullptr).c_str(), dll.c_str()) != 0 ||
-        OtherCopyOfAppRuns())
+    if (!app || dll.empty()) return;
+    RegistrationLock lock;
+    if (!lock.held || _wcsicmp(RegStr(ClassKey() + L"\\InprocServer32", nullptr).c_str(), dll.c_str()) != 0 || OtherCopyOfAppRuns())
         return;
     RegDeleteTreeW(HKEY_CURRENT_USER, AddinKey(app).c_str());
     for (const wchar_t* other : kOfficeApps) {
@@ -1832,7 +1855,16 @@ static DWORD WINAPI WatchThread(void* stop) {
     RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", 0, KEY_NOTIFY, &keys[1]);
     HANDLE ev[3] = {stop, CreateEventW(nullptr, FALSE, FALSE, nullptr), CreateEventW(nullptr, FALSE, FALSE, nullptr)};
     auto arm = [&](int i) {
-        if (keys[i] && ev[i + 1]) RegNotifyChangeKeyValue(keys[i], FALSE, REG_NOTIFY_CHANGE_LAST_SET, ev[i + 1], TRUE);
+        if (!keys[i] || !ev[i + 1] ||
+            RegNotifyChangeKeyValue(keys[i], FALSE, REG_NOTIFY_CHANGE_LAST_SET, ev[i + 1], TRUE) == ERROR_SUCCESS || i != 0)
+            return;
+        // The choices key was deleted (how the docs clear the picks): watch the key that takes its place.
+        RegCloseKey(keys[0]);
+        keys[0] = nullptr;
+        if (RegCreateKeyExW(HKEY_CURRENT_USER, g_prefsPath.c_str(), 0, nullptr, 0, KEY_NOTIFY, nullptr, &keys[0], nullptr) != ERROR_SUCCESS)
+            keys[0] = nullptr;
+        else
+            RegNotifyChangeKeyValue(keys[0], FALSE, REG_NOTIFY_CHANGE_LAST_SET, ev[1], TRUE);
     };
     arm(0);
     arm(1);

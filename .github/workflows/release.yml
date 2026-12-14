@@ -1,18 +1,19 @@
 # ============================================================
-# Release: publish the built Windhawk mod as a GitHub release.
+# Release: publish the Windhawk mod file as a GitHub release.
 #
-# On a tag push `vX.Y.Z`: check that mod/office-skins.wh.cpp says the same
-# version, lint the mod file the way Windhawk reads it, take the notes
-# from the matching CHANGELOG.md section, and create the release with the
-# mod file attached. A release that exists already is left alone, so a
-# re-run is safe.
+# On a tag push `vX.Y.Z`: check that the tag is on main and that
+# mod/office-skins.wh.cpp says the same version, lint the mod file the way
+# Windhawk reads it, take the notes from the matching CHANGELOG.md section,
+# and create the release with the mod file attached. A published release
+# with the mod file attached is left alone, so a re-run is safe; a draft,
+# or one without the file, fails the run.
 #
 # workflow_dispatch is the dry run: the same checks on whatever ref is
 # chosen, nothing published. It publishes only when the chosen ref is the
 # v* tag itself (the `tag` input may then be left empty).
 #
-# The mod file is copied into mod/ from the source, where it is built and
-# tested.
+# The mod file is copied into mod/ from the repository where it is
+# developed and tested.
 # ============================================================
 
 name: Release
@@ -48,7 +49,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
 
       # The ref and the input are read once, here, into env; every later step
       # works from TAG and DRY_RUN and carries no expression in its body.
@@ -76,13 +79,24 @@ jobs:
           echo "DRY_RUN=$dry" >> "$GITHUB_ENV"
           echo "tag: $tag (dry run: $dry)"
 
+      - name: Check the tagged commit is on main
+        if: env.DRY_RUN == 'false'
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$TAG points at $GITHUB_SHA, which is not on main. Tag a commit on main."
+            exit 1
+          fi
+          echo "$TAG is on main"
+
       - name: Check the mod's @version against the tag
         run: |
           set -euo pipefail
           want="${TAG#v}"
           for f in mod/office-skins.wh.cpp; do
             if [ ! -f "$f" ]; then
-              echo "::error file=$f::missing. Copy the built mod into mod/, then commit it."
+              echo "::error file=$f::missing. Copy the mod file into mod/, then commit it."
               exit 1
             fi
             got="$(awk '/^\/\/ ==\/WindhawkMod==/ { exit } /^\/\/ @version[ \t]/ { print $3; exit }' "$f")"
@@ -153,6 +167,11 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "$TAG" > /dev/null 2>&1; then
+            ready="$(gh release view "$TAG" --json isDraft,assets -q '(.isDraft | not) and any(.assets[]; .name == "office-skins.wh.cpp")')"
+            if [ "$ready" != "true" ]; then
+              echo "::error::a release for $TAG exists but is a draft or has no office-skins.wh.cpp attached. Delete it on the Releases page, then run this again."
+              exit 1
+            fi
             echo "::notice::a release for $TAG exists already; nothing created."
             echo "RELEASE_RESULT=exists" >> "$GITHUB_ENV"
           else

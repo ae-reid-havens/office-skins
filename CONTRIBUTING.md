@@ -17,7 +17,7 @@ Ideas for skins and fixes are welcome as issues too. Say what you are trying to 
 
 ## Code
 
-This repository holds the built mod, its demo media and its docs. The source is developed separately, so pull requests here are not merged.
+This repository holds the mod's source file as released, its demo media and its docs. The mod is developed in a separate repository, so pull requests here are not merged.
 
 Code contributions are by invitation. If you want to work on something, open an issue first. Before any code is accepted, we agree in writing how your contribution is licensed, so the project can keep shipping under one license.
 
