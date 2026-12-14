@@ -2,7 +2,7 @@
 // @id              office-skins
 // @name            Skins for Office
 // @description     Recolors the window of Word, Excel and PowerPoint (title bar, tabs, ribbon, the area around the document, status bar) with a choice of skins, picked on a Skins tab
-// @version         1.0.0
+// @version         1.0.1
 // @author          Analytic Endeavors
 // @github          https://github.com/ae-reid-havens
 // @homepage        https://analyticendeavors.com/
@@ -1112,7 +1112,9 @@ static int g_envSkin = kUnknown;  // OFFICE_SKINS_SKIN=<id> in a test app's envi
 static int g_envGradient = -1;    // OFFICE_SKINS_GRADIENT=1 or 0
 [[maybe_unused]] static bool g_envTab = false;    // OFFICE_SKINS_TAB=1
 [[maybe_unused]] static bool g_debugLog = false;  // OFFICE_SKINS_LOG=1
-static std::atomic<bool> g_aeGroup{true};  // shown unless the "Hide the Analytic Endeavors group" setting is on
+// The "Hide the Analytic Endeavors group" setting, inverted. A hide switch, off by default, because Windhawk
+// reads a missing value as 0 and the local installer writes no defaults for a settings section.
+static std::atomic<bool> g_aeGroup{true};
 
 [[maybe_unused]] static std::wstring EnvString(const wchar_t* name) {
     wchar_t buf[40];
@@ -1299,6 +1301,13 @@ static void AdoptSettings() {
         SetPrefDword(L"Gradient", gradient);
     }
     g_aeGroup = Wh_GetIntSetting(L"advanced.hideAeGroup") == 0;  // read, not copied: the tab has no control for it
+}
+
+static bool AeGroupShown() {
+#ifdef OFFICE_SKINS_TESTING
+    if (DWORD v = PrefDword(L"TestAeGroup", 2); v < 2) return v != 0;  // a test stands in for the setting
+#endif
+    return g_aeGroup;
 }
 
 // ==== Ribbon pictures
@@ -1662,13 +1671,14 @@ static std::wstring ClassKey() { return std::wstring(L"Software\\Classes\\CLSID\
 static std::wstring AddinKey(const wchar_t* app) { return std::wstring(L"Software\\Microsoft\\Office\\") + app + L"\\Addins\\" + kAddinProgId; }
 
 // One app can start while another closes. The lock keeps one from writing its entry while the other takes
-// the class away, which would leave the entry pointing at nothing. Waits at most 2 s.
+// the class away, which would leave the entry pointing at nothing. Waits at most 2 s, and not at all under
+// the loader lock, which the holder could be waiting for in this same process.
 struct RegistrationLock {
     HANDLE m = CreateMutexW(nullptr, FALSE, L"Local\\office-skins-addin-registration");
     bool held = false;
     RegistrationLock() {
         if (!m) return;
-        DWORD r = WaitForSingleObject(m, 2000);
+        DWORD r = WaitForSingleObject(m, LoaderLockHeld() ? 0 : 2000);
         held = r == WAIT_OBJECT_0 || r == WAIT_ABANDONED;
     }
     ~RegistrationLock() {
@@ -1733,10 +1743,9 @@ static bool OtherCopyOfAppRuns() {
 // when the lock cannot be had.
 static void ForgetAddinForApp(const wchar_t* app) {
     std::wstring dll = SelfPath();
-    if (!app || dll.empty()) return;
+    if (!app || dll.empty() || OtherCopyOfAppRuns()) return;  // the process list is read before the lock is taken
     RegistrationLock lock;
-    if (!lock.held || _wcsicmp(RegStr(ClassKey() + L"\\InprocServer32", nullptr).c_str(), dll.c_str()) != 0 || OtherCopyOfAppRuns())
-        return;
+    if (!lock.held || _wcsicmp(RegStr(ClassKey() + L"\\InprocServer32", nullptr).c_str(), dll.c_str()) != 0) return;
     RegDeleteTreeW(HKEY_CURRENT_USER, AddinKey(app).c_str());
     for (const wchar_t* other : kOfficeApps) {
         HKEY k;
@@ -1846,11 +1855,8 @@ static void ApplyPrefs(bool pickedHere, bool repaint = false) {
     // The chosen skin also follows Windows' light or dark mode, which the choices themselves do not hold.
     static int shownChoice = kUnknown;
     static bool shownAeGroup = true;
-#ifdef OFFICE_SKINS_TESTING
-    if (DWORD v = PrefDword(L"TestAeGroup", 2); v < 2) g_aeGroup = v != 0;  // the setting, flipped by a test
-#endif
     int chosen = ChosenSkin(g_prefs);
-    bool aeGroup = g_aeGroup;
+    bool aeGroup = AeGroupShown();
     if (changed || !(g_prefs == was) || chosen != shownChoice || aeGroup != shownAeGroup) RibbonCall(L"Invalidate");
     shownChoice = chosen;
     shownAeGroup = aeGroup;
@@ -1870,24 +1876,38 @@ static DWORD WINAPI WatchThread(void* stop) {
     RegCreateKeyExW(HKEY_CURRENT_USER, g_prefsPath.c_str(), 0, nullptr, 0, KEY_NOTIFY, nullptr, &keys[0], nullptr);
     RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", 0, KEY_NOTIFY, &keys[1]);
     HANDLE ev[3] = {stop, CreateEventW(nullptr, FALSE, FALSE, nullptr), CreateEventW(nullptr, FALSE, FALSE, nullptr)};
-    auto arm = [&](int i) {
-        if (!keys[i] || !ev[i + 1] ||
-            RegNotifyChangeKeyValue(keys[i], FALSE, REG_NOTIFY_CHANGE_LAST_SET, ev[i + 1], TRUE) == ERROR_SUCCESS || i != 0)
-            return;
-        // The choices key was deleted (how the docs clear the picks): watch the key that takes its place.
-        RegCloseKey(keys[0]);
+    // Arms the watch on keys[i]. The choices key can be deleted (how the docs clear the picks); then the key
+    // that takes its place is watched. False while the choices key cannot be watched: the loop tries again.
+    auto arm = [&](int i) -> bool {
+        if (!ev[i + 1]) return true;
+        if (keys[i] && RegNotifyChangeKeyValue(keys[i], FALSE, REG_NOTIFY_CHANGE_LAST_SET, ev[i + 1], TRUE) == ERROR_SUCCESS)
+            return true;
+        if (i != 0) return true;  // Windows' light/dark key has nothing to reopen
+        if (keys[0]) RegCloseKey(keys[0]);
         keys[0] = nullptr;
-        if (RegCreateKeyExW(HKEY_CURRENT_USER, g_prefsPath.c_str(), 0, nullptr, 0, KEY_NOTIFY, nullptr, &keys[0], nullptr) != ERROR_SUCCESS)
-            keys[0] = nullptr;
-        else
-            RegNotifyChangeKeyValue(keys[0], FALSE, REG_NOTIFY_CHANGE_LAST_SET, ev[1], TRUE);
+        HKEY k = nullptr;
+        if (RegCreateKeyExW(HKEY_CURRENT_USER, g_prefsPath.c_str(), 0, nullptr, 0, KEY_NOTIFY, nullptr, &k, nullptr) != ERROR_SUCCESS)
+            return false;
+        if (RegNotifyChangeKeyValue(k, FALSE, REG_NOTIFY_CHANGE_LAST_SET, ev[1], TRUE) != ERROR_SUCCESS) {
+            RegCloseKey(k);
+            return false;
+        }
+        keys[0] = k;
+        return true;
     };
-    arm(0);
+    bool watching = arm(0);
     arm(1);
     for (;;) {
-        DWORD r = WaitForMultipleObjects(3, ev, FALSE, INFINITE);
+        DWORD r = WaitForMultipleObjects(3, ev, FALSE, watching ? INFINITE : 2000);
+        if (r == WAIT_TIMEOUT) {
+            if ((watching = arm(0))) PostMessageW(g_wnd, kMsgPrefs, 0, 0);  // picks made while it was not watched
+            continue;
+        }
         if (r != WAIT_OBJECT_0 + 1 && r != WAIT_OBJECT_0 + 2) break;
-        arm(int(r - WAIT_OBJECT_0 - 1));
+        if (r == WAIT_OBJECT_0 + 1)
+            watching = arm(0);
+        else
+            arm(1);
         PostMessageW(g_wnd, kMsgPrefs, 0, 0);
     }
     for (HKEY k : keys)
@@ -2235,7 +2255,7 @@ struct SkinsAddin final : OsIDTExtensibility2, OsIRibbonExtensibility {
         bool accent = ctl == L"osAccent";
         switch (id) {
             case kGetVisible:
-                setBool(!g_unloaded && (ctl != L"osAeGroup" || g_aeGroup));
+                setBool(!g_unloaded && (ctl != L"osAeGroup" || AeGroupShown()));
                 return S_OK;
             case kGetImage:
                 setPicture(ControlImage(ctl));

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+### Fixed
+
+- **An app that starts while another one closes no longer waits up to 2 seconds** for the other to finish removing its Skins tab registration.
+- **Picks keep syncing between open apps after `HKCU\Software\office-skins` is deleted,** even when the key cannot be watched again at once: the app keeps trying.
+
 ## 1.0.0
 
 The first public release: 16 skins for Word, Excel and PowerPoint, picked on a Skins tab.
