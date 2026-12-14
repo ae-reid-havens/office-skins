@@ -38,5 +38,7 @@ comes back in that app after a restart.
 
 - Turned off in one app's COM Add-ins list, the tab stays off in that app until you turn it on
   there again. The other apps keep theirs.
+- **Remove** in the COM Add-ins list does not take the tab away. Untick it there, or turn off the
+  mod.
 - On PCs where an IT policy blocks add-ins, the tab does not appear. The **Skin** setting in
   Windhawk still sets the skin, after a restart of the app.
