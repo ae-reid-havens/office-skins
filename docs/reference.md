@@ -20,6 +20,7 @@ again.
 |-|-|
 | Skin | The skin to start with (Analytic Endeavors by default). Open apps with the Skins tab switch at once, except one with **Just this app** ticked; otherwise restart the app |
 | Gradient background | Fades the area around the document from the skin color into its accent (off by default) |
+| Advanced > Hide the Analytic Endeavors group | Hides the two links at the end of the Skins tab (off by default); open apps follow at once |
 
 ## Where your picks are kept
 

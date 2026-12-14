@@ -14,6 +14,6 @@ The first public release: 16 skins for Word, Excel and PowerPoint, picked on a S
 - **Auto light/dark:** follows Windows' light or dark mode, with one skin for each.
 - **Pause skin:** Office's own look in every open app for a screen share, and the skin back with one click.
 - **An Analytic Endeavors group** with **Our website** and **More free tools**, which open analyticendeavors.com in your browser only when clicked.
-- Two Windhawk settings, **Skin** and **Gradient background**, as the starting point.
+- Two Windhawk settings, **Skin** and **Gradient background**, as the starting point, and **Advanced > Hide the Analytic Endeavors group**.
 - Picks are kept in `HKCU\Software\office-skins`, so they come back when the mod is turned on again.
 - Runs locally and makes no network requests. With Windows high contrast on, the mod leaves Office alone.

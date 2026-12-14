@@ -5,6 +5,7 @@
 // @version         1.0.0
 // @author          Analytic Endeavors
 // @github          https://github.com/ae-reid-havens
+// @homepage        https://analyticendeavors.com/
 // @include         winword.exe
 // @include         excel.exe
 // @include         powerpnt.exe
@@ -17,16 +18,16 @@
 /*
 # Skins for Office
 
+Recolors the window around your document in Microsoft 365 Word, Excel and PowerPoint for
+Windows: title bar, ribbon tabs, ribbon, the area around the document, status bar, search
+box, scroll bars and the app's accent color (Word blue, Excel green, PowerPoint orange).
+Your documents, workbooks and slides are not changed.
+
 [![Visit analyticendeavors.com](https://raw.githubusercontent.com/ae-reid-havens/office-skins/main/media/visit-analyticendeavors-v1.png)](https://analyticendeavors.com/?utm_source=office-skins&utm_medium=windhawk-readme&utm_campaign=readme-cta)
 
 **Made by Analytic Endeavors.** We're Microsoft MVPs who help teams get more from Power BI and
 Microsoft Fabric: report design, semantic models, training and custom apps. This mod is one of
 our free community tools. If your team needs a hand with its data and reporting work, we'd like to hear from you.
-
-Recolors the window around your document in Microsoft 365 Word, Excel and PowerPoint for
-Windows: title bar, ribbon tabs, ribbon, the area around the document, status bar, search
-box, scroll bars and the app's accent color (Word blue, Excel green, PowerPoint orange).
-Your documents, workbooks and slides are not changed.
 
 ## The Skins tab
 
@@ -76,6 +77,8 @@ again. Delete that key to clear them.
   "Switch Modes" button turns the page white or dark.
 - Red error and warning colors are left alone.
 - The settings below are the starting point; a change there is copied to the Skins tab.
+- To hide the Analytic Endeavors group, turn on Advanced > Hide the Analytic Endeavors group in
+  the mod's settings.
 */
 // ==/WindhawkModReadme==
 
@@ -104,6 +107,11 @@ again. Delete that key to clear them.
 - gradient: false
   $name: Gradient background
   $description: Fade the area around the document from the skin color into its accent
+- advanced:
+  - hideAeGroup: false
+    $name: Hide the Analytic Endeavors group
+    $description: Hides the two links at the end of the Skins tab, Our website and More free tools
+  $name: Advanced
 */
 // ==/WindhawkModSettings==
 
@@ -1104,6 +1112,7 @@ static int g_envSkin = kUnknown;  // OFFICE_SKINS_SKIN=<id> in a test app's envi
 static int g_envGradient = -1;    // OFFICE_SKINS_GRADIENT=1 or 0
 [[maybe_unused]] static bool g_envTab = false;    // OFFICE_SKINS_TAB=1
 [[maybe_unused]] static bool g_debugLog = false;  // OFFICE_SKINS_LOG=1
+static std::atomic<bool> g_aeGroup{true};  // shown unless the "Hide the Analytic Endeavors group" setting is on
 
 [[maybe_unused]] static std::wstring EnvString(const wchar_t* name) {
     wchar_t buf[40];
@@ -1289,6 +1298,7 @@ static void AdoptSettings() {
         SetPrefDword(L"SettingGradient", gradient);
         SetPrefDword(L"Gradient", gradient);
     }
+    g_aeGroup = Wh_GetIntSetting(L"advanced.hideAeGroup") == 0;  // read, not copied: the tab has no control for it
 }
 
 // ==== Ribbon pictures
@@ -1835,11 +1845,17 @@ static void ApplyPrefs(bool pickedHere, bool repaint = false) {
     if (changed) Repaint(pickedHere);
     // The chosen skin also follows Windows' light or dark mode, which the choices themselves do not hold.
     static int shownChoice = kUnknown;
+    static bool shownAeGroup = true;
+#ifdef OFFICE_SKINS_TESTING
+    if (DWORD v = PrefDword(L"TestAeGroup", 2); v < 2) g_aeGroup = v != 0;  // the setting, flipped by a test
+#endif
     int chosen = ChosenSkin(g_prefs);
-    if (changed || !(g_prefs == was) || chosen != shownChoice) RibbonCall(L"Invalidate");
+    bool aeGroup = g_aeGroup;
+    if (changed || !(g_prefs == was) || chosen != shownChoice || aeGroup != shownAeGroup) RibbonCall(L"Invalidate");
     shownChoice = chosen;
-    DebugLog(L"applied %s, accent %06x, gradient %d%s", SkinId(skin), g_prefs.accent & 0xFFFFFF, int(g_gradient.load()),
-             changed ? L", repainted" : L"");
+    shownAeGroup = aeGroup;
+    DebugLog(L"applied %s, accent %06x, gradient %d%s%s", SkinId(skin), g_prefs.accent & 0xFFFFFF, int(g_gradient.load()),
+             changed ? L", repainted" : L"", aeGroup ? L"" : L", AE group hidden");
 }
 
 // ==== Watching the choices
@@ -2113,7 +2129,7 @@ static const wchar_t kCustomUi[] =
     L"</group><group id=\"osMeetingsGroup\" label=\"Meetings\">"
     L"<toggleButton id=\"osPause\" label=\"Pause skin\" size=\"large\" getImage=\"GetImage\" getPressed=\"GetPressed\" onAction=\"OnToggle\" "
     L"screentip=\"Pause skin\" supertip=\"Plain Office for a screen share, in Word, Excel and PowerPoint. Click again to bring the skin back.\"/>"
-    L"</group><group id=\"osAeGroup\" label=\"Analytic Endeavors\">"
+    L"</group><group id=\"osAeGroup\" label=\"Analytic Endeavors\" getVisible=\"GetVisible\">"
     L"<button id=\"osWebsite\" label=\"Our website\" getImage=\"GetImage\" onAction=\"OnButton\" screentip=\"Analytic Endeavors\" "
     L"supertip=\"Skins for Office is made by Analytic Endeavors. Opens analyticendeavors.com in your browser.\"/>"
     L"<button id=\"osMoreTools\" label=\"More free tools\" getImage=\"GetImage\" onAction=\"OnButton\" screentip=\"More free tools\" "
@@ -2219,7 +2235,7 @@ struct SkinsAddin final : OsIDTExtensibility2, OsIRibbonExtensibility {
         bool accent = ctl == L"osAccent";
         switch (id) {
             case kGetVisible:
-                setBool(!g_unloaded);
+                setBool(!g_unloaded && (ctl != L"osAeGroup" || g_aeGroup));
                 return S_OK;
             case kGetImage:
                 setPicture(ControlImage(ctl));
