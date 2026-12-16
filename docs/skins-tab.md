@@ -31,8 +31,7 @@ the mod runs, it answers Office's own lookups for the add-in, so Office lists an
 other, and the notes Office keeps about every add-in it loads are answered or dropped the same
 way. Turning the mod off or updating it takes the tab away at once in open apps; after turning it
 on or updating it, restart the app to get the tab. If an app has not let go of the tab within 5
-seconds, it keeps the old copy of the mod until it closes: the skin is gone from it, and the mod
-comes back in that app after a restart.
+seconds, the turn-off waits until it does.
 
 ## Limits
 

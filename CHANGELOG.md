@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+### Changed
+
+- **The mod is always unloaded at a turn-off or an update.** If an app still holds the Skins tab after 5 seconds, the turn-off now waits until it lets go, where earlier versions kept the old copy loaded in that app until it closed.
+
 ## 1.0.3
 
 ### Fixed
