@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5
+
+### Fixed
+
+- **A turn-off or an update always takes the Skins tab away before the mod's registry answers stop,** even when Office is slow to respond, so Office cannot write a real entry for the add-in that would hide the tab after the next start. A failed turn-off is now written to Windhawk's log.
+
 ## 1.0.4
 
 ### Changed
