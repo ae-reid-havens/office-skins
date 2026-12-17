@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6
+
+### Removed
+
+- **The one-time cleanup of what versions 1.0.0 to 1.0.2 left behind,** at the catalog reviewer's request, since 1.0.6 is the first release in the Windhawk catalog. If you ran 1.0.1 or 1.0.2 from GitHub, your earlier picks no longer move over; pick your skin again, and you can delete `HKCU\Software\office-skins` if it is still there.
+
 ## 1.0.5
 
 ### Fixed

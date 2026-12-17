@@ -29,9 +29,7 @@ Everything picked on the Skins tab is kept in a file in the mod's storage in Win
 made with **Create a New Mod**), shared by Word, Excel and PowerPoint. After a pick, the app tells
 the other open apps, so all of them switch together. Your picks come back when the mod is turned on
 again, and Windhawk deletes the folder when the mod is removed. Delete your file to clear them: apps
-started after that use the defaults and copy the Windhawk settings in again. Versions 1.0.0 and
-1.0.1 kept the picks in `HKCU\Software\office-skins`; 1.0.2 moves them into the file once and
-deletes that key.
+started after that use the defaults and copy the Windhawk settings in again.
 
 | Value | What it holds |
 |-|-|
