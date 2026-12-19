@@ -2,12 +2,12 @@
 
 # Skins
 
-16 skins in three groups: Everyday, Vintage and Fun.
+18 skins in three groups: Everyday, Vintage and Fun.
 
 - [Picking a skin](#picking-a-skin)
 - [Everyday](#everyday): [Analytic Endeavors](#analytic-endeavors), [Blue Hills](#blue-hills), [Classic Gray](#classic-gray), [Midnight Orchid](#midnight-orchid), [Arctic Frost](#arctic-frost), [Graph Paper](#graph-paper), [High Contrast Ink](#high-contrast-ink)
 - [Vintage](#vintage): [Vintage Blue](#vintage-blue), [Vintage Silver](#vintage-silver), [Vintage Black](#vintage-black)
-- [Fun](#fun): [Phosphor Terminal](#phosphor-terminal), [Neon Grid](#neon-grid), [Starship Console](#starship-console), [Hazard Suit](#hazard-suit), [Orc Hall](#orc-hall), [Terran Console](#terran-console)
+- [Fun](#fun): [Phosphor Terminal](#phosphor-terminal), [Neon Grid](#neon-grid), [Starship Console](#starship-console), [Hazard Suit](#hazard-suit), [Orc Hall](#orc-hall), [Terran Console](#terran-console), [Eggplant](#eggplant), [Noir](#noir)
 
 ## Picking a skin
 
@@ -136,3 +136,15 @@ Dark brown, parchment text, a deep red accent.
 <p align="center"><img src="../media/skins/terran-large-v1.webp" alt="The Terran Console skin" width="800"></p>
 
 Dark blue steel, cool white text, an amber accent.
+
+### Eggplant
+
+<p align="center"><img src="../media/skins/eggplant-large-v1.webp" alt="The Eggplant skin" width="800"></p>
+
+Sage-gray frame, a white ribbon, black text and a purple accent, after a desktop color scheme from the 1990s.
+
+### Noir
+
+<p align="center"><img src="../media/skins/noir-large-v1.webp" alt="The Noir skin" width="800"></p>
+
+Graphite black, white text, a green accent, after the dark desktop themes of the early 2000s.

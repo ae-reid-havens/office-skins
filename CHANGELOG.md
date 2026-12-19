@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- **Two Fun skins: Eggplant and Noir.** Eggplant has a sage-gray frame, a white ribbon and a purple accent, after a desktop color scheme from the 1990s. Noir is graphite black with a green accent, after the dark desktop themes of the early 2000s.
+
+### Changed
+
+- **Analytic Endeavors has navy panes.** The status bar and ribbon shades moved from violet-black to navy.
+- **Hover and pressed shades stand out more on dark skins.** Office draws a button's hover and pressed shades a step or two from its resting shade, and some dark skins packed those steps close together (Arctic Frost, Phosphor Terminal, Neon Grid and Hazard Suit kept about half of Office's difference). Each dark skin now keeps at least three quarters of it. Analytic Endeavors and the light skins are unchanged.
+
 ## 1.0.6
 
 ### Removed

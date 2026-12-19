@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/banner-dark-v1.png">
-    <img src="media/banner-light-v1.png" alt="Skins for Office: a Windhawk mod with 16 skins for Word, Excel and PowerPoint" width="100%">
+    <img src="media/banner-light-v1.png" alt="Skins for Office: a Windhawk mod with 18 skins for Word, Excel and PowerPoint" width="100%">
   </picture>
 </p>
 
@@ -36,7 +36,7 @@ The mod is on its way into Windhawk's catalog; once it is listed, you can instal
 
 ## Skins
 
-16 skins in three groups, as the Skins tab shows them. Each picture opens a larger view.
+18 skins in three groups, as the Skins tab shows them. Each picture opens a larger view.
 
 <table>
 <tr><td colspan="4"><sub>EVERYDAY</sub></td></tr>
@@ -69,8 +69,8 @@ The mod is on its way into Windhawk's catalog; once it is listed, you can instal
 <tr>
 <td width="25%" valign="top" align="center"><a href="docs/skins.md#orc-hall"><img src="media/skins/orc-v1.webp" width="100%" alt="Orc Hall"></a><br><b>Orc Hall</b></td>
 <td width="25%" valign="top" align="center"><a href="docs/skins.md#terran-console"><img src="media/skins/terran-v1.webp" width="100%" alt="Terran Console"></a><br><b>Terran Console</b></td>
-<td width="25%"></td>
-<td width="25%"></td>
+<td width="25%" valign="top" align="center"><a href="docs/skins.md#eggplant"><img src="media/skins/eggplant-v1.webp" width="100%" alt="Eggplant"></a><br><b>Eggplant</b></td>
+<td width="25%" valign="top" align="center"><a href="docs/skins.md#noir"><img src="media/skins/noir-v1.webp" width="100%" alt="Noir"></a><br><b>Noir</b></td>
 </tr>
 </table>
 

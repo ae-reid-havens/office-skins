@@ -46,7 +46,7 @@ started after that use the defaults and copy the Windhawk settings in again.
 
 `<App>` is `Word`, `Excel` or `PowerPoint`. The skin ids are `ae`, `blue`, `classic`, `orchid`,
 `frost`, `paper`, `ink`, `vintageblue`, `vintagesilver`, `vintageblack`, `phosphor`, `neon`,
-`starship`, `hazard`, `orc` and `terran`. An unknown or missing id reads as a default: `Skin` and
+`starship`, `hazard`, `orc`, `terran`, `eggplant` and `noir`. An unknown or missing id reads as a default: `Skin` and
 `DarkSkin` as Analytic Endeavors, `LightSkin` as Blue Hills, and `<App>Skin` as the shared skin.
 Values out of range read as the defaults.
 
