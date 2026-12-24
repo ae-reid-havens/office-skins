@@ -2,7 +2,7 @@
 
 # Skins tab
 
-<p align="center"><img src="../media/skins-tab-v1.webp" alt="The Skins tab" width="800"></p>
+<p align="center"><img src="../media/skins-tab-v2.webp" alt="The Skins tab" width="800"></p>
 
 *The Skins tab, after View, with every pick on it.*
 

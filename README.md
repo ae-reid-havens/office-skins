@@ -16,7 +16,7 @@
 
 <p align="center"><b>Make Word, Excel and PowerPoint look the way you want, from a Skins tab in the ribbon.</b></p>
 
-<p align="center"><img src="media/hero-v1.webp" alt="The Skins tab in PowerPoint while the skin changes"></p>
+<p align="center"><img src="media/hero-v2.webp" alt="The Skins tab in PowerPoint while the skin changes"></p>
 
 <p align="center"><sub>The Skins tab in PowerPoint while the skin changes.</sub></p>
 
