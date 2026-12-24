@@ -22,5 +22,5 @@ Clear the box to stop following Windows. The skin of the current mode stays as t
 
 - Until you pick a skin for a mode, light uses Blue Hills and dark uses Analytic Endeavors.
 - It follows Windows' app mode (Settings > Personalization > Colors), not Office's theme.
-- While [Just this app](just-this-app.md) is ticked in an app, that app keeps its own skin and
-  does not follow the mode.
+- While an app is set to [Just this app](just-this-app.md), it keeps its own skin and does not
+  follow the mode.

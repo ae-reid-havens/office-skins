@@ -17,6 +17,6 @@ green, Slate and Stone. **Skin's own accent**, in the same gallery, goes back to
 
 ## Limits
 
-- The accent is shared by every open app, also one with [Just this app](just-this-app.md) ticked.
+- The accent is shared by every open app, also one set to [Just this app](just-this-app.md).
 - It stays when you change skins, until you pick **Skin's own accent**.
 - Red error and warning colors are left alone.

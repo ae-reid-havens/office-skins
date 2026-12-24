@@ -16,7 +16,7 @@ the skin is paused. Click it again to bring the skin back. Picking a skin also e
 
 ## Limits
 
-- Pause affects every open app, also one with [Just this app](just-this-app.md) ticked.
+- Pause affects every open app, also one set to [Just this app](just-this-app.md).
 - Your picks stay as they were: the skin, [Gradient](gradient.md) and [Accent](accent.md) come
   back as they were when you click again.
 - Office's own colors are drawn solid while paused, without the see-through Mica effect behind

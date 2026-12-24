@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+
+- **Share the skin with Outlook Refined.** With the [Outlook Refined](https://windhawk.net/mods/outlook-refined) mod installed, **Shared with > Office and Outlook** gives Word, Excel, PowerPoint and Outlook one skin: a pick in any of them shows in the others. When Outlook shows a different skin at the switch, a question asks which one both should use. The item stays grayed out until Outlook has been opened once with that mod on.
+
+### Changed
+
+- **Just this app moved into the Shared with menu,** in the Skin group, next to **Word, Excel and PowerPoint** and **Office and Outlook**. The item in use shows a check.
+- **Eggplant redrawn** to match Outlook Refined: the frame and ribbon run from pale to deeper sage in order, where the ribbon used to be white between two sage steps.
+- **Accent text stays readable** on skins whose accent is lighter than Office's blue at the same lightness. Links and accent labels on Eggplant, Midnight Orchid, Arctic Frost, Orc Hall and the light Vintage skins were as low as 1.5:1 against the ribbon. Each skin's accent shades now move together, away from the ribbon, until Office's own accent text reads there as well as it does in plain Office, up to 4.5:1; hover and pressed shades keep their order, and pale highlights stay pale. With Office's Colorful or White theme, Orc Hall's accent text stays near 3.5:1.
+- **Hover shades on dark skins keep their tint:** a step lifted to keep hover and selected shades apart no longer turns more colorful than the skin's own surfaces, so Phosphor Terminal and Neon Grid's mid panes are a little calmer.
+
+### Fixed
+
+- **Scroll bars keep their thumb.** Turning off Office's see-through Mica frame also switched Word, Excel and PowerPoint to an older scroll bar that showed its arrows but no thumb, because Office builds both answers from one shared function. Scroll bars now keep Office's own modern look, thumb included.
+
 ## 1.1.0
 
 ### Added

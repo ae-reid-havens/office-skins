@@ -11,14 +11,14 @@
 ## Settings
 
 In Windhawk, open the mod's **Settings** tab. The settings are the starting point: a change there
-is copied to the Skins tab, and open apps with the tab switch at once, except an app with **Just
-this app** ticked, which keeps its own skin. An app without the tab shows the change fully after a
+is copied to the Skins tab, and open apps with the tab switch at once, except an app set to **Just
+this app**, which keeps its own skin. An app without the tab shows the change fully after a
 restart. A pick on the Skins tab wins until that setting changes
 again.
 
 | Setting | What it does |
 |-|-|
-| Skin | The skin to start with (Analytic Endeavors by default). Open apps with the Skins tab switch at once, except one with **Just this app** ticked; otherwise restart the app |
+| Skin | The skin to start with (Analytic Endeavors by default). Open apps with the Skins tab switch at once, except one set to **Just this app**; otherwise restart the app |
 | Gradient background | Fades the area around the document from the skin color into its accent (off by default) |
 | Advanced > Hide the Analytic Endeavors group | Hides the two links at the end of the Skins tab (off by default); open apps follow at once |
 
@@ -34,14 +34,17 @@ started after that use the defaults and copy the Windhawk settings in again.
 | Value | What it holds |
 |-|-|
 | `Skin` | The shared skin's id, or `none` |
-| `<App>Skin` | One app's own skin while its **Just this app** box is ticked |
-| `<App>Own` | 1 while that app's **Just this app** box is ticked |
+| `<App>Skin` | One app's own skin while that app is set to **Just this app** |
+| `<App>Own` | 1 while that app is set to **Just this app** |
+| `SyncOutlook` | 1 while **Shared with** is set to **Office and Outlook**; the Outlook Refined mod writes it too |
 | `Gradient` | 1 while **Gradient** is on, else 0 |
 | `Paused` | 1 while **Pause skin** is on, else 0 |
 | `AutoLightDark` | 1 while **Auto light/dark** is on, else 0 |
 | `LightSkin`, `DarkSkin` | The skins **Auto light/dark** switches between |
 | `Accent` | The accent, 0xRRGGBB written as a decimal number; missing for the skin's own |
 | `<App>TabOff` | 1 while that app's tab is turned off in its COM Add-ins list |
+| `[Outlook]` `Present`, `Skin` | Written by the Outlook Refined mod: 1 while it is installed, and Outlook's skin (empty for Outlook's own colors) |
+| `[Office]` `Started` | Written by each Word, Excel and PowerPoint at start: the time as a decimal FILETIME. The Outlook Refined mod uses it to pick the newer of its two possible storage folders |
 | `SettingSkin`, `SettingGradient` | The Windhawk **Skin** and **Gradient background** settings as last copied in, so a setting is copied again only when it changes |
 
 `<App>` is `Word`, `Excel` or `PowerPoint`. The skin ids are `ae`, `blue`, `classic`, `orchid`,
@@ -58,7 +61,9 @@ Values out of range read as the defaults.
   Office file.
 - **Windows:** whether Windows' app mode is light or dark, for
   [Auto light/dark](auto-light-dark.md).
-- **Your picks:** the `choices-<SID>.ini` file, above.
+- **Your picks:** the `choices-<SID>.ini` file, above. When the Outlook Refined mod is installed,
+  it reads this file too, writes its `[Outlook]` section, and with **Office and Outlook** on writes
+  the shared skin and `SyncOutlook`.
 - **What the mod found in Office's library:** `targets.ini` in the same folder, so later starts
   skip the search until the next Office update.
 - **The Skins tab's add-in:** nothing is registered. While the mod runs, it answers Office's own

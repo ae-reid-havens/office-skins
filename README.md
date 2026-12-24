@@ -92,7 +92,7 @@ Everything sits on the Skins tab. Each picture opens a page with its clip and ho
 <td width="50%" valign="bottom" align="center"><a href="docs/pause.md"><img src="media/pause-thumb-v1.webp" width="100%" alt="Pause skin"></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><sub>PICK</sub><br><b><a href="docs/just-this-app.md">Just this app</a></b><br>One app gets its own skin while the others keep the shared one.</td>
+<td width="50%" valign="top"><sub>PICK</sub><br><b><a href="docs/just-this-app.md">Shared with</a></b><br>One app gets its own skin, or Word, Excel and PowerPoint share one, also with Outlook through the Outlook Refined mod.</td>
 <td width="50%" valign="top"><sub>MEETINGS</sub><br><b><a href="docs/pause.md">Pause skin</a></b><br>Office's own look for a screen share, in every open app. Click again to bring the skin back.</td>
 </tr>
 <tr>

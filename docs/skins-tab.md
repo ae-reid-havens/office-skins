@@ -11,7 +11,7 @@ shows at once in every open Word, Excel and PowerPoint window.
 
 | Group | What is in it |
 |-|-|
-| Skin | The **Everyday**, **Vintage** and **Fun** galleries, **None**, **Surprise me** and [Just this app](just-this-app.md) |
+| Skin | The **Everyday**, **Vintage** and **Fun** galleries, **None**, **Surprise me** and [Shared with](just-this-app.md) |
 | Look | [Gradient](gradient.md), [Accent](accent.md) and [Auto light/dark](auto-light-dark.md) |
 | Meetings | [Pause skin](pause.md) |
 | Analytic Endeavors | **Our website** and **More free tools** |

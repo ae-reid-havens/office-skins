@@ -16,13 +16,13 @@ plain.
 Click **Gradient** in the **Look** group of the Skins tab. Click it again to turn it off.
 
 Picking a [Vintage](skins.md#vintage) skin turns Gradient on, unless
-[Just this app](just-this-app.md) is ticked. The **Gradient background** setting in Windhawk
+[Shared with](just-this-app.md) is set to Just this app. The **Gradient background** setting in Windhawk
 turns it on or off too (off by default); see [Reference](reference.md#settings).
 
 ## Limits
 
 - Word and PowerPoint show it around the page and the slide. Excel shows it only in narrow areas.
-- It is shared by every open app, also one with Just this app ticked.
+- It is shared by every open app, also one set to Just this app.
 - There is no gradient with **None**, while [Pause skin](pause.md) is on, or with Windows high
   contrast on.
 - If the mod cannot read Office's layout the way it expects, after an Office update for example,

@@ -13,7 +13,7 @@
 
 Open the **Skins** tab, after **View**, in Word, Excel or PowerPoint. The **Skin** group has three
 galleries, **Everyday**, **Vintage** and **Fun**, with a preview of each skin. A pick shows at once
-in every open Word, Excel and PowerPoint window, unless [Just this app](just-this-app.md) is ticked.
+in every open Word, Excel and PowerPoint window, unless [Shared with](just-this-app.md) is set to Just this app.
 
 - **Surprise me** picks a random skin other than the one showing.
 - **None** puts Office's own colors back, until you pick a skin again.
@@ -76,7 +76,7 @@ Black on white, with a deep blue accent.
 
 ## Vintage
 
-2007-era looks. Picking one also turns on [Gradient](gradient.md), unless Just this app is ticked.
+2007-era looks. Picking one also turns on [Gradient](gradient.md), unless Shared with is set to Just this app.
 
 ### Vintage Blue
 
@@ -141,7 +141,7 @@ Dark blue steel, cool white text, an amber accent.
 
 <p align="center"><img src="../media/skins/eggplant-large-v1.webp" alt="The Eggplant skin" width="800"></p>
 
-Sage-gray frame, a white ribbon, black text and a purple accent, after a desktop color scheme from the 1990s.
+Pale sage frame, a deeper sage ribbon, black text and a purple accent, after a desktop color scheme from the 1990s.
 
 ### Noir
 
