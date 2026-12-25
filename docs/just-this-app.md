@@ -13,8 +13,10 @@ app box from before 1.2.0; it is now the first item of the Shared with menu.)*
   shared skin.
 - **Word, Excel and PowerPoint**: the three together. This is where every app starts.
 - **Office and Outlook**: Word, Excel, PowerPoint and Outlook together. It needs the
-  [Outlook Refined](https://windhawk.net/mods/outlook-refined) mod in Windhawk, and stays grayed
-  out until Outlook has been opened once with that mod on.
+  [Outlook Refined](https://windhawk.net/mods/outlook-refined) mod 0.13.0 or later in Windhawk, and
+  stays grayed out until Outlook has been opened once with that mod on. When Outlook Refined is turned
+  off while Outlook is open, the item grays out again; turned off or removed while Outlook is closed,
+  the item stays available, and a pick with it changes Word, Excel and PowerPoint.
 
 The item in use shows a check.
 

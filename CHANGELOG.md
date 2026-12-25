@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.1
+
+### Changed
+
+- **Office and Outlook names the version it needs:** Outlook Refined 0.13.0 or later, in the readme and on the item's tooltip.
+- **Sync with Outlook turns off with Outlook Refined.** When Outlook Refined is turned off while Outlook is open, **Office and Outlook** grays out again and picks change Word, Excel and PowerPoint only, until it is back.
+
+### Fixed
+
+- **One Outlook question at a time.** A click on **Office and Outlook** in a second window of the same app, while its question was open, opened a second question.
+
 ## 1.2.0
 
 ### Added

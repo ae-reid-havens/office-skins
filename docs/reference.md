@@ -43,7 +43,7 @@ started after that use the defaults and copy the Windhawk settings in again.
 | `LightSkin`, `DarkSkin` | The skins **Auto light/dark** switches between |
 | `Accent` | The accent, 0xRRGGBB written as a decimal number; missing for the skin's own |
 | `<App>TabOff` | 1 while that app's tab is turned off in its COM Add-ins list |
-| `[Outlook]` `Present`, `Skin` | Written by the Outlook Refined mod: 1 while it is installed, and Outlook's skin (empty for Outlook's own colors) |
+| `[Outlook]` `Present`, `Skin` | Written by the Outlook Refined mod: 1 while it is turned on (it removes the section when turned off while Outlook is open), and Outlook's skin (empty for Outlook's own colors) |
 | `[Office]` `Started` | Written by each Word, Excel and PowerPoint at start: the time as a decimal FILETIME. The Outlook Refined mod uses it to pick the newer of its two possible storage folders |
 | `SettingSkin`, `SettingGradient` | The Windhawk **Skin** and **Gradient background** settings as last copied in, so a setting is copied again only when it changes |
 
